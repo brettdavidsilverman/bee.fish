@@ -2,7 +2,7 @@
 #define BEE_FISH_B_STRING__LOCALE_HPP
 
 namespace BeeFishBString {
-    
+/*
 struct Locale
 {
     Locale()
@@ -27,7 +27,7 @@ struct Locale
 };
 
 inline static Locale locale;
-
+*/
 }
 
 #endif

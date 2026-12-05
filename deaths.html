@@ -5,7 +5,7 @@
     <body>
         <h1>Deaths conversion</h1>
         <h2>
-            <a href="deaths.json" downloada="deaths.json">Input</a>
+            <a href="deaths.json" download="deaths.json">Input</a>
         </h2>
         <h2>
             <a id="output" download="deaths-converted.json">Ouput</a>
@@ -36,29 +36,40 @@ var convertAddress =
             JSON.parse(address[0]);
 }
 
+var unknown = [];
+
 for (var index in json.data)
 {
     var death = json.data[index];
     
     convertAddress(death[46]);
-        
     convertAddress(death[47]);
-        
     convertAddress(death[48]);
+    
+    var fields = {};
+    var columns = 
+         json.meta.view.columns;
+    var column;
+    for (column in columns)
+    {
+        fields[
+            columns[column]
+            .name
+        ] = death[column];
+        
+    }
+    
+    json.data[index] = fields;
 
 }
 
-// 1. Convert the object to a JSON string
-const string = encodeURIComponent(
-    JSON.stringify(json)
-);
-    
-const dataUrl = 
-    "data:application/json;" + string;
-
-
 var output = document.getElementById("output");
-output.href = dataUrl;
+output.href = URL.createObjectURL(
+    new Blob(
+         [JSON.stringify(json, null, "   ")], 
+         { type: "application/json" }
+    )
+);
 
 alert("Done");
 
