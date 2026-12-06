@@ -1731,6 +1731,9 @@ public:
                 {
                     out << ",\n" << tabs(tabCount + 1);
                 }
+                
+                if (index == count)
+                    break;
             }
 
             if (count > 1) {
