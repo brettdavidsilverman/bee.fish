@@ -39,29 +39,31 @@ using namespace BeeFishWeb;
             
             if (method == "GET")
             {
-            
+            /*
                 _content = "\"" +
                     session()->host() +
                     request()->url().toString().escape() +
                     " Not found" +
                     "\"";
+                */
                 _statusText = "Not found";
             }
             else if (method == "POST")
             {
+                /*
                 _content = "\"" +
                     session()->host() +
                     request()->url().toString().escape() +
                     " Not writable" +
                     "\"";
+                */
                 _statusText = "Not writable";
             }
                 
+            _content = "\"" + _statusText + "\"";
             _serve = App::SERVE_CONTENT;
             
             _status = 404;
-            
-            
         }
         
         virtual BString name()
