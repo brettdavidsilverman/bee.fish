@@ -401,7 +401,6 @@ protected:
 
         // Remove this child
         objects.clear(index());
-        objects.clear(index());
     }
 
     void setType(Type type)
@@ -511,11 +510,13 @@ public:
     BString getString()
     {
         Path path = *this;
-        Iterable<Index> iterable(path[VALUE]);
+        Iterable iterable(path[VALUE]);
         BString value;
         
-        for (const auto index : iterable)
+        for (auto stack : iterable)
         {
+            Index index;
+            stack >> index;
             value += 
                 path
                 [VALUE]
@@ -1415,10 +1416,12 @@ public:
         {
 
             Path children = getChildren();
-            Iterable<Index> iterable(children);
+            Iterable iterable(children);
             Path clearChildren = getChildren();
-            for (auto index : iterable)
+            for (auto stack : iterable)
             {
+                Index index;
+                stack >> index;
                 JSONPath item = (*this)[index];
                 item.clear();
                 clearChildren.clear(index);
@@ -1429,10 +1432,12 @@ public:
         case Type::OBJECT:
         {
             Path children = getChildren();
-            Iterable<Index> iterable(children);
+            Iterable iterable(children);
 
-            for (auto index : iterable)
+            for (auto stack : iterable)
             {
+                Index index;
+                stack >> index;
                 BString property = getObjectProperty(index);
                 deleteProperty(property);
             }
@@ -1554,14 +1559,16 @@ private:
             strings.getData<bool>();
 
         if (remove) {
-            Iterable<Index> parts(strings);
+            Iterable parts(strings);
 
             BString partRemoveWords;
 
             for (auto it = parts.begin(); it != parts.end(); )
             {
+                Index index;
+                *it >> index;
                 BString current =
-                    strings[*it].getStringData();
+                    strings[index].getStringData();
 
                 ++it;
 
@@ -1668,12 +1675,14 @@ public:
         case Type::STRING:
         {
             Path strings = path[VALUE];
-            Iterable<Index> iterable(strings);
+            Iterable iterable(strings);
 
             out << "\"";
             BString partWord;
-            for (const auto index : iterable)
+            for (auto stack : iterable)
             {
+                Index index;
+                stack >> index;
                 BString string =
                     strings[index].getStringData();
 
@@ -1695,7 +1704,7 @@ public:
 
             path = getChildren();
 
-            Iterable<Index> arrayIndexes(path);
+            Iterable arrayIndexes(path);
 
             if (path.hasData())
                 count = path.getData<Index>();
@@ -1705,8 +1714,10 @@ public:
                 out << tabs(tabCount + 1);
             }
 
-            for (auto index : arrayIndexes)
+            for (auto stack : arrayIndexes)
             {
+                Index index;
+                stack >> index;
                 JSONPath item = (*this)[index];
 
                 Index _tabCount = tabCount + 1;

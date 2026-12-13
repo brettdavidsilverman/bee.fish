@@ -117,7 +117,7 @@ namespace BeeFishPowerEncoding
 
       return input;
    }
-
+   
    class EncodeToStream : public PowerEncoding
    {
    protected:

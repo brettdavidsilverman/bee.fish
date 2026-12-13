@@ -22,10 +22,10 @@ protected:
     const JSONPath::Sort _sort;
     
 public:
-    typedef BeeFishDatabase::Iterable<BeeFishDatabase::Id> IdIterable;
+    typedef BeeFishDatabase::Iterable IdIterable;
     typedef IdIterable::Iterator IdIterator;
     
-    typedef BeeFishDatabase::Iterable<BeeFishDatabase::Key> KeyIterable;
+    typedef BeeFishDatabase::Iterable KeyIterable;
     typedef KeyIterable::Iterator KeyIterator;
     
     Iterable(
@@ -137,11 +137,13 @@ public:
         IdIterator it(iterable);
         while (!it._isEnd)
         {
+            BeeFishDatabase::Id id;
+            *it >> id;
             Index parent =
                 JSONPath
                 ::getIndexFromId(
                     *_database,
-                    *it
+                    id
                 );
 
             IdIterator iterator = it;
@@ -150,12 +152,14 @@ public:
 
             if (!iterator._isEnd)
             {
+                BeeFishDatabase::Id id;
+                *iterator >> id;
 
                 Index child =
                     JSONPath
                     ::getIndexFromId(
                         *_database,
-                        *iterator
+                        id
                     );
 
                 if (!isChild(parent, child))
@@ -549,10 +553,12 @@ public:
         
         JSONPath jsonPath(IdIterator& iterator)
         {
+            BeeFishDatabase::Id id;
+            *iterator >> id;
             Index index = 
                 JSONPath::getIndexFromId(
                     *_container->_database,
-                    *iterator
+                    id
                 );
 
             return 
@@ -681,8 +687,8 @@ public:
             Index index;
             while (!_idIterator->_isEnd) {
 
-                BeeFishDatabase::Id parent =
-                    **_idIterator;
+                BeeFishDatabase::Id parent;
+                **_idIterator >> parent;
                     
                 BString parentValue =
                     _container
@@ -695,7 +701,8 @@ public:
                 if (!iterator._isEnd)
                 {
 
-                    BeeFishDatabase::Id child = *iterator;
+                    BeeFishDatabase::Id child;
+                    *iterator >> child;
                     BString childValue =
                         _container
                         ->toString(child, index);

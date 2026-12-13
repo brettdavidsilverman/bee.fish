@@ -376,14 +376,15 @@ public:
             {
                 Path stringPath = content;
                 stringPath =stringPath[JSONPath::VALUE];
-                Iterable<Index> strings(stringPath);
+                Iterable strings(stringPath);
 
                 Base64DecodeStream decoder(*this);
                 bool isData = false;
 
-                for (auto index : strings)
+                for (auto stack : strings)
                 {
-
+                    Index index;
+                    stack >> index;
 
                     BString data =
                         stringPath[index]

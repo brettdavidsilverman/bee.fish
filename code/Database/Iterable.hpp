@@ -23,8 +23,6 @@ public:
     }
 };
 
-
-template<typename T>
 class Iterable :
     public PathBase
 {
@@ -68,7 +66,7 @@ public:
     virtual PathBase* copy() const
     override
     {
-        return new Iterable<T>(*this);
+        return new Iterable(*this);
     }
 
     virtual bool canGoLeft() const
@@ -106,21 +104,18 @@ public:
 
 public:
 
-
     class Iterator {
     public:
-        const Iterable<T>* _iterable = nullptr;
+        const Iterable* _iterable = nullptr;
         PathBase* _path = nullptr;
-        T _item;
         Stack _stack;
         bool _isEnd = true;
 
     public:
         using iterator_category = std::forward_iterator_tag;
-        using value_type        = T;
         using difference_type   = std::ptrdiff_t;
-        using pointer           = T*;
-        using reference         = T&;
+        using pointer           = Stack*;
+        using reference         = Stack&;
 
         // Constructor
         Iterator() {
@@ -134,8 +129,7 @@ public:
 
             if (iterable._path) {
                 _path = iterable._path->copy();
-
-                _isEnd = !_path->next<T>(_stack, _item);
+                _isEnd = !_path->next(_stack);
             }
         }
 
@@ -167,13 +161,12 @@ public:
             if (count != 0)
                 throw InvalidStackException();
 
-            _isEnd = !_path->next<T>(_stack, _item);
+            _isEnd = !_path->next(_stack);
 
         }
 
         Iterator(const Iterator& source) :
             _iterable(source._iterable),
-            _item(source._item),
             _stack(source._stack),
             _isEnd(source._isEnd)
         {
@@ -185,7 +178,6 @@ public:
         Iterator& operator = (const Iterator& source)
         {
             _iterable = source._iterable;
-            _item = source._item;
             _stack = source._stack;
             _isEnd = source._isEnd;
             if (_path)
@@ -219,27 +211,25 @@ public:
         // Dereference operator (*)
         reference operator*()
         {
-            return _item;
-        }
-        
-        const reference operator*() const
-        {
-            return _item;
+            _stack.reset();
+            return _stack;
         }
 
         // Arrow operator (->)
         pointer operator->()
         {
-            return &_item;
+            return &_stack;
         }
 
         // Prefix increment operator (++)
         Iterator& operator++() {
+            
             _isEnd = not
-                     _path->next<T>(
-                         _stack,
-                         _item
+                     _path->next(
+                         _stack
                      );
+                     
+            _stack.reset();
             return *this;
         }
 
@@ -271,19 +261,17 @@ public:
 
     class ReverseIterator {
     public:
-        const Iterable<T>* _iterable = nullptr;
+        const Iterable* _iterable = nullptr;
         PathBase* _path = nullptr;
-        T _item;
         Stack _stack;
         bool _isEnd = true;
 
     public:
         // Iterator traits (required for STL compatibility in C++17 and earlier)
         using iterator_category = std::forward_iterator_tag;
-        using value_type        = T;
         using difference_type   = std::ptrdiff_t;
-        using pointer           = T*;
-        using reference         = const T&;
+        using pointer           = Stack*;
+        using reference         = Stack&;
 
         // Constructor
         ReverseIterator() {
@@ -295,14 +283,12 @@ public:
         {
             if (iterable._path) {
                 _path = iterable._path->copy();
-
-                _isEnd = !_path->previous<T>(_stack, _item);
+                _isEnd = !_path->previous(_stack);
             }
         }
 
         ReverseIterator(const Iterator& source) :
             _iterable(source._iterable),
-            _item(source._item),
             _stack(source._stack),
             _isEnd(source._isEnd)
         {
@@ -313,7 +299,6 @@ public:
         ReverseIterator& operator = (const ReverseIterator& source)
         {
             _iterable = source._iterable;
-            _item = source._item;
             _stack = source._stack;
             _isEnd = source._isEnd;
 
@@ -333,24 +318,25 @@ public:
 
 
         // Dereference operator (*)
-        reference operator*() const
+        reference operator*()
         {
-            return _item;
+            _stack.reset();
+            return _stack;
         }
 
         // Arrow operator (->)
-        pointer operator->() const
+        pointer operator->()
         {
-            return &_item;
+            return &_stack;
         }
 
         // Prefix increment operator (++)
         ReverseIterator& operator++() {
             _isEnd = not
-                     _path->previous<T>(
-                         _stack,
-                         _item
+                     _path->previous(
+                         _stack
                      );
+            _stack.reset();
             return *this;
         }
 
@@ -383,11 +369,11 @@ public:
 
 
     // Container methods to get iterators
-    virtual Iterator begin() const {
+    Iterator begin() const {
         return Iterator(*this);
     }
 
-    virtual Iterator begin(const BString& key) const {
+    Iterator begin(const BString& key) const {
 
         Stack stack = Stack::fromData(key.fromBase64());
         
@@ -405,7 +391,7 @@ public:
     }
 
     // Container methods to get reverse iterators
-    virtual ReverseIterator rbegin() const {
+    ReverseIterator rbegin() const {
         return ReverseIterator(*this);
     }
 

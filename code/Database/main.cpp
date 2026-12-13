@@ -19,15 +19,7 @@ using namespace std;
 
 int main(int argc, const char* argv[])
 {
-/*
-    BeeFishWeb::URL url1("https://test");
-    BeeFishWeb::URL url2("https://test/");
-    
-    cerr << url1 << endl;
-    cerr << url2 << endl;
-    
-    return 0;
-*/
+
     clog << "bee.fish.database"
               << endl
           << "C++ run time: "
@@ -149,9 +141,11 @@ int main(int argc, const char* argv[])
     {
         clog << "Properties" << endl;
         Path propertiesPath = database.properties();
-        Iterable<BString> properties(propertiesPath);
-        for (auto property : properties)
+        Iterable properties(propertiesPath);
+        for (auto stack : properties)
         {
+            BString property;
+            stack >> property;
             cout << property << endl;
         }
     }
@@ -163,9 +157,11 @@ int main(int argc, const char* argv[])
     {
         clog << "Words" << endl;
         Path wordsPath = database.words();
-        Iterable<BString> words(wordsPath);
-        for (auto word : words)
+        Iterable words(wordsPath);
+        for (auto stack : words)
         {
+            BString word;
+            stack >> word;
             cout << word << endl;
         }
     }
@@ -180,9 +176,11 @@ int main(int argc, const char* argv[])
         Path sort(temp);
         
         Path wordsPath = database.words();
-        Iterable<BString> words(wordsPath);
-        for (auto word : words)
+        Iterable words(wordsPath);
+        for (auto stack : words)
         {
+            BString word;
+            stack >> word;
             Index count;
             
             wordsPath[word].getData<Index>(count);
@@ -191,14 +189,18 @@ int main(int argc, const char* argv[])
         }
         
         Index count = 0;
-        Iterable<Index> top(sort);
+        Iterable top(sort);
         for (auto it = top.rbegin(); 
              it != top.rend() && count < 100;
              ++it)
         {
-            Iterable<BString> words(sort[*it]);
-            for (auto word : words)
+            Index index;
+            *it >> index;
+            Iterable words(sort[index]);
+            for (auto stack : words)
             {
+                BString word;
+                stack >> word;
                 cout << ++count << "\t" << word << "\t" << *it << endl;
             }
         }

@@ -25,8 +25,6 @@ namespace BeeFishDatabase {
         virtual void goLeft() = 0;
         virtual void goRight() = 0;
         virtual void goUp() = 0;
-       // virtual void save() = 0;
-       // virtual void restore() = 0;
         virtual PathBase* copy() const = 0;
         
         virtual bool isDeadEnd() const

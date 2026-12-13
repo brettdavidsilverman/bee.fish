@@ -1553,10 +1553,12 @@ inline bool testJSONId()
     cerr << "Done" << endl;
 
     Path path = db;
-    Iterable<Timestamp> timestamps(path);
+    Iterable timestamps(path);
     
-    for (auto timestamp : timestamps)
+    for (auto stack : timestamps)
     {
+        Timestamp timestamp;
+        stack >> timestamp;
         cerr << timestamp << endl;
     }
         
@@ -2033,7 +2035,7 @@ inline bool testIterator()
     Database db;
     Path root(db);
 
-    const Iterable<BString> iterable(root);
+    const Iterable iterable(root);
 
     root["hello"];
     root["world"];
@@ -2072,8 +2074,10 @@ inline bool testIterator()
         cout << "\tIterable values forward: ";
         vector<BString> values;
 
-        for (auto value : iterable)
+        for (auto stack : iterable)
         {
+            BString value;
+            stack >> value;
             values.push_back(value);
         }
 
@@ -2102,7 +2106,7 @@ inline bool testReverseIterator()
     Database db;
     Path root(db);
 
-    Iterable<BString> path(root);
+    Iterable path(root);
 
     root["hello"];
     root["world"];
@@ -2117,7 +2121,9 @@ inline bool testReverseIterator()
 
         for (auto it = path.rbegin(); it != path.rend(); ++it)
         {
-            values.push_back(*it);
+            BString value;
+            *it >> value;
+            values.push_back(value);
         }
 
         success = (values.size() == 3);
@@ -2161,12 +2167,14 @@ inline bool testPartIterator()
         BString key;
         {
             int i = 0;
-            const Iterable<BString> iterable(root);
+            const Iterable iterable(root);
             auto it = iterable.begin();
 
             for (; it != iterable.end(); ++it)
             {
-                values.push_back(*it);
+                BString value;
+                *it >> value;
+                values.push_back(value);
                 if (++i > 0)
                     break;
             }
@@ -2179,11 +2187,13 @@ inline bool testPartIterator()
 
         if (success)
         {
-            Iterable<BString> iterable(root);
+            Iterable iterable(root);
 
             for (auto it = iterable.begin(key); it != iterable.end(); ++it)
             {
-                values.push_back(*it);
+                BString value;
+                *it >> value;
+                values.push_back(value);
             }
 
         }
@@ -2299,7 +2309,6 @@ inline bool testClear()
         for (Index i = 0; i < 100; ++i)
             path[i];
 
-        Iterable<Index> iterable(path);
         for (int i = 99; i >= 0; --i)
         {
             path.clear(i);
@@ -2324,7 +2333,6 @@ inline bool testClear()
             for (Index a = 0; a < 10; ++a)
                 path[i][a];
 
-        Iterable<Index> iterable(path);
         for (int i = 9; i >= 0; --i)
         {
             for (int a = 0; a < 10; ++a)
@@ -2580,13 +2588,15 @@ inline bool testObjects()
     auto listObjects =
     [] (BeeFishAuthentication::Authentication& auth, JSONDatabase& db, Path objects) {
 
-        Iterable<BeeFishDatabase::Id> iterable(objects);
+        Iterable iterable(objects);
         Index count = 0;
         for (auto it = iterable.begin();
                 it != iterable.end();
                 ++it)
         {
-            JSONPath jsonPath(db, *it);
+            BeeFishDatabase::Id id;
+            *it >> id;
+            JSONPath jsonPath(db, id);
             cout << jsonPath.toString(auth) << endl;
             
             ++count;
@@ -2960,10 +2970,14 @@ inline bool testDeleteProperty()
     }
 
     Path children = test.getChildren();
-    Iterable<Index> iterable(children);
-    for (auto index : iterable)
+    Iterable iterable(children);
+    for (auto stack : iterable)
+    {
+        Index index;
+        stack >> index;
         cout << "\tArray: " << index << endl;
-
+    }
+    
     start5.deleteProperty("test");
 
     success = success &&

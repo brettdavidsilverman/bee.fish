@@ -591,12 +591,14 @@ namespace BeeFishQuery {
             vector<BeeFishDatabase::Id> array;
             
             
-            BeeFishDatabase::Iterable<BeeFishDatabase::Id>
+            BeeFishDatabase::Iterable
                 iterable(andPath);
                 
-            for (const BeeFishDatabase::Id& value : iterable)
+            for (auto stack : iterable)
             {
-                array.push_back(value);
+                BeeFishDatabase::Id id;
+                stack >> id;
+                array.push_back(id);
             }
 
             ok = ok &&
@@ -760,11 +762,13 @@ namespace BeeFishQuery {
         if (ok)
         {
             vector<BeeFishDatabase::Id> array;
-            BeeFishDatabase::Iterable<BeeFishDatabase::Id>
+            BeeFishDatabase::Iterable
                 iterable(orPath);
 
-            for (auto value : iterable)
+            for (auto stack : iterable)
             {
+                BeeFishDatabase::Id value;
+                stack >> value;
                 array.push_back(value);
             }
         
@@ -898,13 +902,14 @@ namespace BeeFishQuery {
         if (ok)
         {
             vector<BeeFishDatabase::Id> array;
-            BeeFishDatabase::Iterable<BeeFishDatabase::Id>
+            BeeFishDatabase::Iterable
                 iterable(notPath);
 
 
-            for (auto value : iterable)
+            for (auto stack : iterable)
             {
-
+                BeeFishDatabase::Id value;
+                stack >> value;
                 array.push_back(value);
             }
         
@@ -933,11 +938,13 @@ namespace BeeFishQuery {
             if (ok)
             {
                 vector<BeeFishDatabase::Id> array;
-                BeeFishDatabase::Iterable<BeeFishDatabase::Id>
+                BeeFishDatabase::Iterable
                     iterable(notNotPath);
 
-                for (auto value : iterable)
+                for (auto stack : iterable)
                 {
+                    BeeFishDatabase::Id value;
+                    stack >> value;
                     array.push_back(value);
                 }
         
@@ -996,11 +1003,13 @@ namespace BeeFishQuery {
                     expression
                     .getPath();
                 
-                BeeFishDatabase::Iterable<BeeFishDatabase::Id>
+                BeeFishDatabase::Iterable
                     iterable(path);
                     
-                for (auto value : iterable)
+                for (auto stack : iterable)
                 {
+                    BeeFishDatabase::Id value;
+                    stack >> value;
                     values.push_back(value);
                 }
              
