@@ -992,7 +992,7 @@ namespace BeeFishQuery {
             {
                 std::vector<BeeFishDatabase::Id> values;
                 
-                AndPath path =
+                PathBase& path =
                     expression
                     .getPath();
                 
@@ -1140,7 +1140,7 @@ namespace BeeFishQuery {
             {
                 cout << ": " << expression << "..." << flush;
                 
-                AndPath pathBase =
+                PathBase& pathBase =
                     expression
                     .getPath();
                 
