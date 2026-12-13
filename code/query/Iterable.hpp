@@ -22,11 +22,8 @@ protected:
     const JSONPath::Sort _sort;
     
 public:
-    typedef BeeFishDatabase::Iterable IdIterable;
-    typedef IdIterable::Iterator IdIterator;
-    
-    typedef BeeFishDatabase::Iterable KeyIterable;
-    typedef KeyIterable::Iterator KeyIterator;
+    typedef BeeFishDatabase::Iterable::Iterator IdIterator;
+    typedef BeeFishDatabase::Iterable::Iterator KeyIterator;
     
     Iterable(
         BeeFishAuthentication::
@@ -119,7 +116,7 @@ public:
     {
         Index count = 0;
 
-        IdIterable iterable(*_path);
+        BeeFishDatabase::Iterable iterable(*_path);
         IdIterator it(iterable);
         while (!it._isEnd)
         {
@@ -133,7 +130,7 @@ public:
     Index count()
     {
         Index count = 0;
-        IdIterable iterable(*_path);
+        BeeFishDatabase::Iterable iterable(*_path);
         IdIterator it(iterable);
         while (!it._isEnd)
         {
@@ -326,15 +323,12 @@ public:
         BString _value;
         Index _index;
 
-        IdIterable*
-            _idIterable = nullptr;
+        BeeFishDatabase::Iterable*
+            _iterable = nullptr;
         
         IdIterator* 
             _idIterator = nullptr;
             
-        KeyIterable*
-            _keyIterable = nullptr;
-        
         KeyIterator* 
             _keyIterator = nullptr;
             
@@ -362,18 +356,18 @@ public:
         ) :
             _container(&iterable)
         {
-
+             _iterable =
+                 new BeeFishDatabase::Iterable(
+                    *iterable._path
+                );
             switch (iterable._sort)
             {
             case JSONPath::Sort::Id:
-                _idIterable =
-                    new IdIterable(
-                        *iterable._path
-                    );
+
                     
                 _idIterator =
                     new IdIterator(
-                         *_idIterable
+                         *_iterable
                     );
                     
                 setValueById();
@@ -381,14 +375,9 @@ public:
                 break;
             case JSONPath::Sort::Key:
 
-                _keyIterable =
-                    new KeyIterable(
-                        *iterable._path
-                    );
-                    
                 _keyIterator =
                     new KeyIterator(
-                         *_keyIterable
+                         *_iterable
                     );
                     
                 setValueByKey();
@@ -404,7 +393,7 @@ public:
             _value(source._value),
             _index(source._index)
         {
-            _idIterable = nullptr;
+            _iterable = nullptr;
                  
             if (source._idIterator)
                 _idIterator = new IdIterator(*source._idIterator);
@@ -427,11 +416,12 @@ public:
             
             JSONPath json(*_container->_database, from);
             
+            _iterable = new BeeFishDatabase::Iterable(*iterable._path);
+                
             switch (iterable._sort)
             {
             case JSONPath::Sort::Id:
             {
-                _idIterable = new IdIterable(*iterable._path);
                 
                 BeeFishDatabase::Id id = json.id();
 
@@ -439,18 +429,17 @@ public:
                 stack << id;
 
                 _idIterator =
-                    new IdIterator(*_idIterable, stack);
+                    new IdIterator(*_iterable, stack);
 
                 setValueById();
                 break;
             }
             case JSONPath::Sort::Key:
             {
-                _keyIterable = new KeyIterable(*iterable._path);
                 BeeFishDatabase::Key key = json.toKey();
                 
                 _keyIterator =
-                    new KeyIterator(*_keyIterable, key);
+                    new KeyIterator(*_iterable, key);
 
                 setValueByKey();
                 break;
@@ -465,14 +454,12 @@ public:
             if (_idIterator)
                 delete _idIterator;
 
-            if (_idIterable)
-                delete _idIterable;
-                
             if (_keyIterator)
                 delete _keyIterator;
 
-            if (_keyIterable)
-                delete _keyIterable;
+            if (_iterable)
+                delete _iterable;
+                
         }
         
         
@@ -519,25 +506,19 @@ public:
         {
             if (_idIterator)
                 delete _idIterator;
+                
+            if (_keyIterator)
+                delete _keyIterator;
 
-            if (_idIterable)
-                delete _idIterable;
+            if (_iterable)
+                delete _iterable;
 
-            _idIterable = nullptr;
+            _iterable = nullptr;
                 
             if (source._idIterator)
                 _idIterator = new IdIterator(*source._idIterator);
             else
                 _idIterator = nullptr;
-                
-                
-            if (_keyIterator)
-                delete _keyIterator;
-
-            if (_keyIterable)
-                delete _keyIterable;
-
-            _keyIterable = nullptr;
                 
             if (source._keyIterator)
                 _keyIterator = new KeyIterator(*source._keyIterator);
