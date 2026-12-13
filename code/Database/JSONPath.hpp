@@ -32,14 +32,87 @@ public:
     inline static const Index INDEXED = 5;
     inline static const Index CHILDREN = 6;
     
-    enum class Sort {
-        Key = 0,
-        Id = 1
+    class Sort {
+    public:
+        enum _Sort{
+            Key = 0,
+            Id = 1
+        } _value;
+        
+        Sort(Index value = Key) :
+            _value(_Sort(value))
+        {
+        }
+        
+        Stack getStack(const JSONPath& json) const
+        {
+            Stack stack;
+              
+            switch (_value)
+            {
+            case _Sort::Id:
+            {
+                
+                BeeFishDatabase::Id id = json.id();
+                stack << id;
+
+                break;
+            }
+            case _Sort::Key:
+            {
+                BeeFishDatabase::Key key = json.toKey();
+                
+                stack << key;
+                break;
+            }
+            };
+            
+            return stack;
+            
+        }
+        
+        friend PowerEncoding& operator >>
+        (
+            PowerEncoding& input,
+            Sort& sort
+        )
+        {
+            Index value = sort._value;
+            
+            input >> value;
+            
+            sort = Sort(value);
+            
+            
+            return input;
+        }
+        
+        friend PowerEncoding& operator <<
+        (
+            PowerEncoding& output,
+            const Sort::_Sort& sort
+        )
+        {
+            output << (Index)sort;
+            
+            return output;
+        }
+        
+        friend PowerEncoding& operator <<
+        (
+            PowerEncoding& output,
+            const Sort& sort
+        )
+        {
+            output << sort._value;
+            
+            return output;
+        }
     };
     
     friend ostream& operator << (ostream& output, const Sort& sort)
     {
-        switch (sort)
+        switch (sort._value)
         {
         case JSONPath::Sort::Id:
             output << "Id";
@@ -1993,18 +2066,6 @@ void JSONDatabase::log(
     }
 }
 
-PowerEncoding& operator << (PowerEncoding& output, const JSONPath::Sort& sort)
-{
-    return output << (Index)sort;
-}
-
-PowerEncoding& operator >> (PowerEncoding& input, JSONPath::Sort& sort)
-{
-    Index index;
-    input >> index;
-    sort = (JSONPath::Sort)index;
-    return input;
-}
 
 PowerEncoding& operator << (PowerEncoding& output, const JSONPath& json)
 {

@@ -36,7 +36,7 @@ using namespace BeeFishDatabase;
                 _a = new Path(
                     words
                     [lower]
-                    [sort]
+                    [sort._value]
                 );
             }
             else

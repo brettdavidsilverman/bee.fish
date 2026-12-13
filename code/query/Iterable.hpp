@@ -362,7 +362,7 @@ public:
                     new _Iterator(
                          *_iterable
                     );
-            switch (iterable._sort)
+            switch (iterable._sort._value)
             {
             case JSONPath::Sort::Id:
 
@@ -404,30 +404,23 @@ public:
             JSONPath json(*_container->_database, from);
             
             _iterable = new BeeFishDatabase::Iterable(*iterable._path);
+            
+            Stack stack =
+                iterable._sort.getStack(json);
                 
-            switch (iterable._sort)
+            _iterator =
+                new _Iterator(*_iterable, stack);
+
+                
+            switch (iterable._sort._value)
             {
             case JSONPath::Sort::Id:
             {
-                
-                BeeFishDatabase::Id id = json.id();
-
-                Stack stack;
-                stack << id;
-
-                _iterator =
-                    new _Iterator(*_iterable, stack);
-
                 setValueById();
                 break;
             }
             case JSONPath::Sort::Key:
             {
-                BeeFishDatabase::Key key = json.toKey();
-                
-                _iterator =
-                    new _Iterator(*_iterable, key);
-
                 setValueByKey();
                 break;
             }
@@ -468,7 +461,7 @@ public:
             ++(*_iterator);
             
                             
-            switch (_container->_sort)
+            switch (_container->_sort._value)
             {
             case JSONPath::Sort::Id:
             {
