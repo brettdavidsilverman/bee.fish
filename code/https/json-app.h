@@ -346,7 +346,7 @@ else if (
                     
                 }
                 
-                _content = BString("\"") + jsonPath.toString(authentication()).escape() + BString("\"");
+                _content = BString("\"") + jsonPath.toString(authentication()).escape() + BString("\"\n");
                 _serve = App::SERVE_CONTENT;
                 _status = 200;
                 _statusText = "ok";

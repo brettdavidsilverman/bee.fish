@@ -945,8 +945,10 @@ public:
         override
         {
             _expression->setSort(
-                (JSONPath::Sort)
-                (_sort->_index)
+                JSONPath::Sort(
+                    JSONPath::Sort::_Sort
+                    (_sort->_index)
+                )
             );
         }
     };

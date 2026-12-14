@@ -116,7 +116,10 @@ public:
         Path secrets = rootPath
                        [SECRETS]
                        [hashSecret];
-
+                       
+        Path::ScopedLock
+            lock(secrets);
+            
         // Get or set the userId
         if (secrets.hasData())
             _userId = secrets.getStringData();
@@ -200,6 +203,9 @@ public:
                     _ipAddress,
                     _sessionId
                 );
+                
+            Path::ScopedLock
+                lock(sessionData);
 
             if ( sessionData
                     [LAST_AUTHENTICATION]

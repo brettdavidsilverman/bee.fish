@@ -39,8 +39,8 @@ public:
             Id = 1
         } _value;
         
-        Sort(Index value = Key) :
-            _value(_Sort(value))
+        Sort(_Sort value = Key) :
+            _value(value)
         {
         }
         
