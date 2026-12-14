@@ -808,21 +808,17 @@ public:
             
     }
     
-    PathBase& getPath() const
+    AndPath getPath() const
     {
 
         IterableItem* item =
             (IterableItem*)
             _stack[0];
             
-        return
-            *item->_iterable;
-/*
         return AndPath(
             *item->_iterable,
             _bounds
         );
-        */
         
     }
     

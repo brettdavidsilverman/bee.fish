@@ -77,12 +77,34 @@ public:
             Sort& sort
         )
         {
-            Index value = sort._value;
+            input >> sort._value;
+            
+            return input;
+        }
+        
+        friend PowerEncoding& operator <<
+        (
+            PowerEncoding& output,
+            const Sort& sort
+        )
+        {
+            output << sort._value;
+            
+            return output;
+        }
+        
+        friend PowerEncoding& operator >>
+        (
+            PowerEncoding& input,
+            Sort::_Sort& sort
+        )
+        {
+            Index value;
             
             input >> value;
             
-            sort = Sort(value);
-            
+            sort =
+                (Sort::_Sort)value;
             
             return input;
         }
@@ -98,16 +120,6 @@ public:
             return output;
         }
         
-        friend PowerEncoding& operator <<
-        (
-            PowerEncoding& output,
-            const Sort& sort
-        )
-        {
-            output << sort._value;
-            
-            return output;
-        }
     };
     
     friend ostream& operator << (ostream& output, const Sort& sort)

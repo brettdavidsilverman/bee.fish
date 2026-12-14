@@ -233,7 +233,8 @@ else if (
                 {
 
                     // Posting JSON, remove {HTTP}
-//jsonPath.deleteProperty("{HTTP}");
+                    if (jsonPath.contains("{HTTP}"))
+                        jsonPath.deleteProperty("{HTTP}");
                     
                     // Stream posted file to
                     // database
