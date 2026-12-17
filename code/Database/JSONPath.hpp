@@ -389,7 +389,6 @@ public:
 
     void indexProperties()
     {
-
         Path path = *this;
         path = path[CASCADE];
 

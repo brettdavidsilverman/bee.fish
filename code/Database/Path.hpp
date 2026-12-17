@@ -319,6 +319,27 @@ public:
 
         return Path(*this, index);
     }
+    
+    bool startsWith(Index parentIndex)
+    {
+        Branch branch =
+            getBranch();
+            
+        while (branch._parent != 0 &&
+               branch._parent != parentIndex)
+        {
+            branch =
+                database()
+                .getBranch(
+                    branch._parent
+                );
+        }
+        
+        return 
+            branch._parent ==
+            parentIndex;
+    
+    }
 
 public:
 

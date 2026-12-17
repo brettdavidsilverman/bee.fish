@@ -197,23 +197,7 @@ public:
         return false;
     }
     
-    BString toString(BeeFishDatabase::Id& id, Index& index) const
-    {
-        index = JSONPath::getIndexFromId(
-            *_database,
-            id
-        );
-
-        JSONPath path(
-            *_database,
-            index
-        );
-        
-        return
-            path
-            .toString(_auth);
-    }
-    
+    /*
     BString toString(Key& key, Index& index) const
     {
         key.reset();
@@ -231,7 +215,7 @@ public:
             path
             .toString(_auth);
     }
-    
+    */
     static bool startsWith(
         Stack& parent,
         Stack& child
@@ -366,12 +350,24 @@ public:
             {
             case JSONPath::Sort::Id:
 
-                setValueById();
+                setValueById(
+                    _container->_auth,
+                    *_container->_database,
+                    _index,
+                    _value, 
+                    *_iterator
+                );
                 
                 break;
             case JSONPath::Sort::Key:
             
-                setValueByKey();
+                setValueByKey(
+                    _container->_auth,
+                    *_container->_database,
+                    _index,
+                    _value, 
+                    *_iterator
+                );
                 
                 break;
             };
@@ -412,19 +408,7 @@ public:
                 new _Iterator(*_iterable, stack);
 
                 
-            switch (iterable._sort._value)
-            {
-            case JSONPath::Sort::Id:
-            {
-                setValueById();
-                break;
-            }
-            case JSONPath::Sort::Key:
-            {
-                setValueByKey();
-                break;
-            }
-            };
+            setValue();
             
             
         }
@@ -437,6 +421,37 @@ public:
             if (_iterable)
                 delete _iterable;
                 
+        }
+        
+        void setValue()
+        {
+            switch (_container->_sort._value)
+            {
+            case JSONPath::Sort::Id:
+            {
+                setValueById(
+                    _container->_auth,
+                    *_container->_database,
+                    _index,
+                    _value, 
+                    *_iterator
+                );
+                
+                break;
+            }
+            case JSONPath::Sort::Key:
+            {
+                setValueByKey(
+                    _container->_auth,
+                    *_container->_database,
+                    _index,
+                    _value, 
+                    *_iterator
+                );
+                
+                break;
+            }
+            };
         }
         
         
@@ -461,20 +476,7 @@ public:
             ++(*_iterator);
             
                             
-            switch (_container->_sort._value)
-            {
-            case JSONPath::Sort::Id:
-            {
-                
-                setValueById();
-                break;
-            }
-            case JSONPath::Sort::Key:
-            {
-                setValueByKey();
-                break;
-            }
-            };
+            setValue();
             
             return *this;
         }
@@ -571,26 +573,76 @@ public:
             return aIsEnd != bIsEnd;
 
         }
+        
+        static BString toString(
+            BeeFishAuthentication::Authentication& auth, 
+            JSONDatabase& database, 
+            Key& key,
+            Index& index
+        )
+        {
+            key.reset();
+        
+            index = JSONPath::getIndexFromKey(
+                key
+            );
+
+            JSONPath path(
+                database,
+                index
+            );
+        
+            return
+                path
+                .toString(auth);
+        }
+        
+        static BString toString(
+            BeeFishAuthentication::Authentication& auth,
+            JSONDatabase& database,
+            BeeFishDatabase::Id& id, 
+            Index& index
+        )
+        {
+            index = JSONPath::getIndexFromId(
+                database,
+                id
+            );
+
+            JSONPath path(
+                database,
+                index
+            );
+        
+            return
+                path
+                .toString(auth);
+        }
 
         // By Key
-        void setValueByKey()
+        void setValueByKey(
+            BeeFishAuthentication::Authentication& auth, 
+            JSONDatabase& database,
+            Index& index,
+            BString& value, 
+            _Iterator& iterator)
         {
 
-            _value.clear();
-            while (!_iterator->_isEnd) {
+            value.clear();
+            while (!iterator._isEnd) {
 
             
                 Key parent =
-                    **_iterator;
+                    *iterator;
 
-                _Iterator iterator = *_iterator;
+                _Iterator it = iterator;
 
-                ++iterator;
+                ++it;
 
-                if (!iterator._isEnd)
+                if (!it._isEnd)
                 {
 
-                    Key child = *iterator;
+                    Key child = *it;
 
                     if (!Iterable::startsWith(
                             parent,
@@ -598,86 +650,109 @@ public:
                         )
                     )
                     {
-                        BString value =
-                            _container
-                            ->toString(parent, _index);
+                        BString _value =
+                            toString(auth, database, parent, _index);
                             
-                        if (URL(value).path() != "/")
+                        if (URL(_value).path() != "/")
                         {
-                            _value = value;
+                            value = _value;
                             break;
                         }
                     }
                 }
                 else
                 {
-                    BString value =
-                        _container
-                        ->toString(parent, _index);
+                    BString _value =
+                        toString(auth, database, parent, _index);
                     
-                    if (URL(value).path() != "/")
+                    if (URL(_value).path() != "/")
                     {
-                        _value = value;
+                        value = _value;
                         break;
                     }
                 }
 
 
-                *_iterator = iterator;
+                iterator = it;
             }
 
 
         }
 
         // By Id
-        void setValueById()
+        void setValueById(
+            BeeFishAuthentication::Authentication& auth, 
+            JSONDatabase& database,
+            Index& index,
+            BString& value,
+            _Iterator& iterator
+        )
         {
-            _value.clear();
-            Index index;
-            while (!_iterator->_isEnd) {
-
-                BeeFishDatabase::Id parent;
-                **_iterator >> parent;
+            value.clear();
+    
+            Path ids = database.ids();
+            
+            while (!iterator._isEnd)
+            {
+                Path id = ids;
+                id << *iterator;
+    
+                Index parentIndex;
+                id.getData(parentIndex);
                     
-                BString parentValue =
-                    _container
-                    ->toString(parent, index);
-                    
-                _Iterator iterator = *_iterator;
+                _Iterator
+                    it = iterator;
 
-                ++iterator;
+                ++it;
 
-                if (!iterator._isEnd)
+                if (!it._isEnd)
                 {
+                    
+                    Path id = ids;
+                    id << *it;
 
-                    BeeFishDatabase::Id child;
-                    *iterator >> child;
-                    BString childValue =
-                        _container
-                        ->toString(child, index);
+                    Index childIndex;
+                    id.getData(childIndex);
                         
-                    if (!childValue
-                         .startsWith(parentValue)
-                    )
+                    if (!Path(database, childIndex)
+                        .startsWith(parentIndex))
                     {
-                        if (URL(parentValue).path() != "/") {
-                            _value = parentValue;
-                            _index = index;
+                        BString url =
+                            JSONPath(
+                                database,
+                                parentIndex
+                            )
+                            .toString(
+                                auth
+                            );
+                        
+                        if (URL(url).path() != "/") {
+                            value = url;
+                            index = parentIndex;
                             break;
                         }
                     }
                 }
                 else
                 {
-                    if (URL(parentValue).path() != "/") {
-                        _value = parentValue;
-                        _index = index;
+                    BString url =
+                        JSONPath(
+                            database,
+                            parentIndex
+                        )
+                        .toString(
+                            auth
+                        );
+                            
+                    if (URL(url).path() != "/") {
+                        value = url;
+                        index = parentIndex;
                         break;
                     }
                 }
 
 
-                *_iterator = iterator;
+                iterator = it;
             }
 
 
