@@ -320,7 +320,7 @@ public:
         return Path(*this, index);
     }
     
-    bool startsWith(Index parentIndex)
+    bool isParent(Index parentIndex)
     {
         Branch branch =
             getBranch();

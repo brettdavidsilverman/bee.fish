@@ -129,18 +129,17 @@ public:
     Index count()
     {
         Index count = 0;
+        Path ids = _database->ids();
+        
         BeeFishDatabase::Iterable iterable(*_path);
         _Iterator it(iterable);
         while (!it._isEnd)
         {
-            BeeFishDatabase::Id id;
-            *it >> id;
-            Index parent =
-                JSONPath
-                ::getIndexFromId(
-                    *_database,
-                    id
-                );
+            Path id = ids;
+            id << *it;
+             
+            Index parent;
+            id.getData(parent);
 
             _Iterator iterator = it;
 
@@ -148,17 +147,14 @@ public:
 
             if (!iterator._isEnd)
             {
-                BeeFishDatabase::Id id;
-                *iterator >> id;
+                Path id = ids;
+                id << *iterator;
 
-                Index child =
-                    JSONPath
-                    ::getIndexFromId(
-                        *_database,
-                        id
-                    );
+                Index child;
+                id.getData(child);
 
-                if (!isChild(parent, child))
+                if (!Path(*_database, child)
+                    .isParent(parent))
                 {
                     count++;
                 }
@@ -715,7 +711,7 @@ public:
                     id.getData(childIndex);
                         
                     if (!Path(database, childIndex)
-                        .startsWith(parentIndex))
+                        .isParent(parentIndex))
                     {
                         BString url =
                             JSONPath(
