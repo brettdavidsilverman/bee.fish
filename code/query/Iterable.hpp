@@ -623,30 +623,28 @@ public:
                         )
                     )
                     {
-                        BString _value =
-                            toString(auth, database, parent, _index);
-                            
-                        if (URL(_value).path() != "/")
-                        {
-                            value = _value;
-                            break;
-                        }
+                        break;
                     }
                 }
                 else
                 {
-                    BString _value =
-                        toString(auth, database, parent, _index);
-                    
-                    if (URL(_value).path() != "/")
-                    {
-                        value = _value;
-                        break;
-                    }
+                    break;
                 }
 
 
                 iterator = it;
+            }
+            
+            if (!iterator._isEnd)
+            {
+                value =
+                    toString(
+                        auth,
+                        database,
+                        *iterator,
+                        index
+                    );
+                            
             }
 
 
@@ -686,9 +684,12 @@ public:
 
                     Index childIndex;
                     id.getData(childIndex);
-                        
-                    if (!Path(database, childIndex)
-                        .isParent(parentIndex))
+                    JSONPath json(database, childIndex);
+                    if (!json.isParent(parentIndex) &&
+                        !(!json.isRoot() && 
+                          !json.parent().isRoot() &&
+                          json.parent().parent().contains("{HTTP}"))
+                    )
                     {
                         index = parentIndex;
                         break;
@@ -709,7 +710,8 @@ public:
                         database,
                         index
                     );
-                            
+                
+                
                 value =
                     json
                     .toString(
