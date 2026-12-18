@@ -338,35 +338,12 @@ public:
                 );
                 
                 
-             _iterator =
+            _iterator =
                     new _Iterator(
                          *_iterable
                     );
-            switch (iterable._sort._value)
-            {
-            case JSONPath::Sort::Id:
-
-                setValueById(
-                    _container->_auth,
-                    *_container->_database,
-                    _index,
-                    _value, 
-                    *_iterator
-                );
-                
-                break;
-            case JSONPath::Sort::Key:
-            
-                setValueByKey(
-                    _container->_auth,
-                    *_container->_database,
-                    _index,
-                    _value, 
-                    *_iterator
-                );
-                
-                break;
-            };
+                    
+            setValue();
             
         }
         
@@ -713,44 +690,32 @@ public:
                     if (!Path(database, childIndex)
                         .isParent(parentIndex))
                     {
-                        BString url =
-                            JSONPath(
-                                database,
-                                parentIndex
-                            )
-                            .toString(
-                                auth
-                            );
-                        
-                        if (URL(url).path() != "/") {
-                            value = url;
-                            index = parentIndex;
-                            break;
-                        }
-                    }
-                }
-                else
-                {
-                    BString url =
-                        JSONPath(
-                            database,
-                            parentIndex
-                        )
-                        .toString(
-                            auth
-                        );
-                            
-                    if (URL(url).path() != "/") {
-                        value = url;
                         index = parentIndex;
                         break;
                     }
                 }
-
-
+                else
+                {
+                    index = parentIndex;
+                    break;
+                }
                 iterator = it;
             }
-
+            
+            if (!iterator._isEnd)
+            {
+                JSONPath
+                    json(
+                        database,
+                        index
+                    );
+                            
+                value =
+                    json
+                    .toString(
+                        auth
+                    );
+            }
 
         }
         
