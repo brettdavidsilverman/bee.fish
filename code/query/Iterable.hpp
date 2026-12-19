@@ -193,25 +193,6 @@ public:
         return false;
     }
     
-    /*
-    BString toString(Key& key, Index& index) const
-    {
-        key.reset();
-        
-        index = JSONPath::getIndexFromKey(
-            key
-        );
-
-        JSONPath path(
-            *_database,
-            index
-        );
-        
-        return
-            path
-            .toString(_auth);
-    }
-    */
     static bool startsWith(
         Stack& parent,
         Stack& child

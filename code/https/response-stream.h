@@ -288,6 +288,7 @@ public:
 
             *this << "{" << endl
                   << "    \"pages\": [" << endl;
+            Index index;
             
             while (it != matches.end() &&
                     (count < 10))
@@ -323,7 +324,9 @@ public:
                       << "\""
                       << endl
                       << "        }";
-
+                      
+                index = it.index();
+                
                 if (++it != matches.end() && 
                     count < 10)
                 {
@@ -349,7 +352,7 @@ public:
                       << "?q="
                       << search
                       << "&next="
-                      << to_string(it.index())
+                      << to_string(index)
                       << "\"" << endl;
 
             }
