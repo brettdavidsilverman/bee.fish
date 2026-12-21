@@ -288,7 +288,7 @@ public:
 
             *this << "{" << endl
                   << "    \"pages\": [" << endl;
-            Index index;
+            Index index = 0;
             
             while (it != matches.end() &&
                     (count < 10))
