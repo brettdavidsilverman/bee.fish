@@ -12,7 +12,8 @@ namespace BeeFishMiscellaneous
     };
 
     inline static string _noCacheControl =
-        "no-store, max-age=0";
+       // "no-store, max-age=0";
+       "";
 
 #if defined(DEBUG) || defined(DISABLE_CACHE)
     inline static string _defaultCacheControl =

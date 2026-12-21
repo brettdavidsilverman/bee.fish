@@ -286,8 +286,8 @@ public:
             else
                 it = matches.begin();
 
-            *this << "{" << endl
-                  << "    \"pages\": [" << endl;
+            *this << "[" << endl;
+            
             Index index = 0;
             
             while (it != matches.end() &&
@@ -295,57 +295,28 @@ public:
             {
                 ++count;
                 
-                BString contentType;
-                
-                try {
-                    JSONPath path =
-                        JSONPath::fromString(
-                            app->authentication(),
-                            *database,
-                            *it +
-                                BString("/{HTTP}/content-type")
-                        );
-                    contentType = path.getString();
-                }
-                catch (JSONPath::PathNotFoundException& ex)
-                {
-                    contentType =
-                        "application/json; charset=utf-8";
-                }
-
-                *this << "        {" 
-                      << endl
-                      << "            \"url\": \""
+                *this
+                      << "    \""
                       << it->escape()
-                      << "\""
-                      << "," << endl
-                      << "            \"contentType\": \""
-                      << contentType.escape()
-                      << "\""
-                      << endl
-                      << "        }";
+                      << "\"";
                       
                 index = it.index();
                 
                 if (++it != matches.end() && 
-                    count < 10)
+                    count <= 10)
                 {
                     *this << ",";
                 }
                     
                 *this << endl;
-
-
-
             }
 
-            *this << "    ]";
+
                             
             if (it != matches.end())
             {
 
-                *this << "," << endl
-                      << "    \"next\": \""
+                *this << "    \"" 
                       << JSONPath(bookmark).toString(
                              app->authentication()
                          )
@@ -357,8 +328,7 @@ public:
 
             }
 
-            *this << endl
-                  << "}";
+            *this << "]" << endl;
 
             flush();
             

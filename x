@@ -372,36 +372,32 @@ async (event) => {
 const downloadSearchResults =
 async (response) => {
     
-    var json = await
+    var urls = await
         response.json();
 
-    if (json.pages.length == 0) 
+    if (urls.length == 0) 
     {
         editor.clearTextOnFocus = true;
         editor.innerText = "No results";
         return;
     }
                 
-    json.pages.forEach(
+    urls.forEach(
         (item, key) => {
+            var url = new URL(item);
             addSearchItem(
-                item.url,
-                item.contentType
+                getShortURL(url),
+                url,
+                true
             );
         }
     );
     
-    if (json.next) {
-        addSearchItem(
-            json.next
-        );
-    }
 }
 
 const addSearchItem =
-(url, contentType) => {
+(text, url, displayInEditor) => {
 
-    url = new URL(url);
     var a =
         document.createElement("a");
     var row =
@@ -413,27 +409,16 @@ const addSearchItem =
     row.append(td);
     td.append(a);
                     
-    var text = getShortURL(url);
-
-    if (url.searchParams.has("next"))
+    if (url.searchParams &&
+        url.searchParams.has("next")
+    )
         text = "Next...";
         
-    if (contentType && (
-            contentType
-            .startsWith("image")
-        || 
-            contentType
-            .startsWith("audio")
-        )
-    )
-    {
-        a.href = getShortURL(url);
-    }
-    else
-    {
+    if (displayInEditor)
         a.href = "#" + getShortURL(url);
-    }
-    
+    else
+        a.href = url;
+        
     a.innerText = text;
     
 }
@@ -487,8 +472,15 @@ async (url, response) => {
     }
     else
     {
-        addSearchItem(url, contentType);
         results.style.display = "block";
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        addSearchItem(
+            getShortURL(url),
+            blobUrl,
+            false
+        );
+        
     }
     
 }
@@ -584,7 +576,6 @@ async () => {
         .location
         .hash;
         
-
     // Remove #
     if (hash.length)
         hash = hash.substr(1);
@@ -594,27 +585,12 @@ async () => {
     
     hash = decodeURIComponent(hash);
     
-    var oldURL = new URL(
-        input.value,
-        document.location
-    );
-    
-    var newURL = new URL(
-        hash,
-        document.location
-    );
-    
-    if (oldURL.toString() != 
-        newURL.toString()
-    )
-    {
-        input.value = hash;
+    input.value = hash;
 
-        a.href = hash;
-        a.innerText = getTextByURL(hash);
-        
-        download.requestSubmit();
-    }
+    a.href = hash;
+    a.innerText = getTextByURL(hash);
+    download.requestSubmit();
+    
     
 }
 
@@ -660,13 +636,7 @@ const getTextByURL =
         return url;
 }
 
-a.innerText = "my";
-    
-a.href = "my";
-
-window.onhashchange();
-download.onsubmit();
-
+await window.onhashchange();
 
 </script>
 
