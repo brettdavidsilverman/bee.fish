@@ -880,9 +880,12 @@ public:
         BString string;
         BString key;
         const BString& userId = auth.userId();
+        bool trailingSlash = false;
+        Index count = 0;
 
         while (!path.isRoot())
         {
+            ++count;
             Type keyType = Type::STRING;
             path = path.parent(key, keyType);
 
@@ -914,7 +917,10 @@ public:
                 }
 
             }
-
+            
+            if (!key.size() && count == 1)
+                trailingSlash = true;
+                
             string =
                 key +
                 BString("/") +
@@ -922,7 +928,7 @@ public:
 
         }
 
-        if (string.size())
+        if (string.size() && !trailingSlash)
             string.pop_back();
 
         const BString http =

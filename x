@@ -640,8 +640,6 @@ var getShortURL =
     else
         url = url.toString();
         
-    url = decodeURIComponent(url);
-    
     return url;
 }
 
