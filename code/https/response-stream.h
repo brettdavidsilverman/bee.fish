@@ -293,6 +293,13 @@ public:
             while (it != matches.end() &&
                     (count < 10))
             {
+
+                if (it->contains("{HTTP}"))
+                {
+                    ++it;
+                    continue;
+                }
+                
                 ++count;
                 
                 *this
