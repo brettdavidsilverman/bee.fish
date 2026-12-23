@@ -303,41 +303,11 @@ public:
             parent >> next;
             child >> childNext;
             
-            if (next && !childNext)
+            if (!childNext)
                 return false;
         }
         
-        if (count <= 1)
-            return true;
-        
-
-        // Last parent key
-        // Child should be 
-        // only one key down
-                    
-        child >> order;
-        child >> type;
-            
-        if (type == Type::INTEGER)
-        {
-            Index index;
-            child >> index;
-        }
-        else
-        {
-            BString value;
-            child >> value;
-                                
-            if (value == "{http}")
-                return true;
-        }
-            
-        child >> childNext;
-                    
-        if (childNext)
-            return true;
-
-        return false;
+        return true;
 
     }
 
