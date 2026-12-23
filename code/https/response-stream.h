@@ -309,7 +309,13 @@ public:
                       
                 index = it.index();
                 
-                if (++it != matches.end() && 
+                while (++it != matches.end() &&
+                       it->contains("{HTTP}"))
+                {
+                }
+                
+                    
+                if (it != matches.end() &&
                     count <= 10)
                 {
                     *this << ",";
@@ -318,8 +324,6 @@ public:
                 *this << endl;
             }
 
-
-                            
             if (it != matches.end())
             {
 
