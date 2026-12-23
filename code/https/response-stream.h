@@ -187,7 +187,7 @@ public:
                     .expression()
                     .value() + "$";
                 
-                sort = JSONPath::Sort::Id;
+                sort = JSONPath::Sort::Key;
             
             }
             

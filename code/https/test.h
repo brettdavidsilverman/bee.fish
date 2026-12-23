@@ -111,6 +111,9 @@ namespace BeeFishHTTPS {
         
         stringstream stream;
         bool success = true;
+        
+        success = (system("rm -f cookies") == 0);
+        
 
         BeeFishScript::Object auth {
             {"method", "logon"},

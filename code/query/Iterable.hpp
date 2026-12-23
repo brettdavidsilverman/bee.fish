@@ -67,50 +67,91 @@ public:
     {
     }
 
-/*
+
     Index count()
     {
         Index count = 0;
 
-        IdIterable iterable(*_path);
-        IdIterator it(iterable);
+        BeeFishDatabase::Iterable iterable(*_path);
+        _Iterator iterator(iterable);
+        while (!iterator._isEnd) {
 
-        while (!it._isEnd) {
+             Key parent =
+                *iterator;
 
-            Stack parent = *it;
+            _Iterator it = iterator;
+            
+            ++it;
 
-            IdIterator
-                iterator = it;
-
-            ++iterator;
-            if (!iterator._isEnd)
+            if (!it._isEnd)
             {
 
-                Stack child = *iterator;
+                Key child = *it;
 
-                if (!startsWith(
-                            parent,
-                            child
-                        )
-                   )
+                if (!Iterable::startsWith(
+                        parent,
+                        child
+                    ) &&
+                    !isHTTP(child)
+                )
                 {
                     ++count;
                 }
-                
             }
-            else
+            else if (!isHTTP(parent))
             {
                 ++count;
             }
-            
-            it = iterator;
 
+            iterator = it;
         }
+            
 
         return count;
     }
     
-*/
+    
+    bool isHTTP(
+        Stack& key
+    )
+    {
+        key.reset();
+    
+        key.readBit();
+
+        bool next;
+        key >> next;
+
+        Index order;
+        Type type;
+        
+        while (next)
+        {
+            
+            key >> order;
+            key >> type;
+
+            if (type == Type::INTEGER)
+            {
+                Index index;
+                key >> index;
+            }
+            else
+            {
+                BString value;
+
+                key >> value;
+                
+                if (value == "{http}")
+                    return true;
+            }
+
+            key >> next;
+        }
+
+        return false;
+    }
+
     Index countQuick()
     {
         Index count = 0;
@@ -126,7 +167,7 @@ public:
         return count;
     }
     
-    Index count()
+    Index countById()
     {
         Index count = 0;
         Path ids = _database->ids();
@@ -205,7 +246,6 @@ public:
         if (child.peekBit() != bit)
             return false;
         child.readBit();
-
 
         bool next;
         bool childNext;
@@ -288,8 +328,6 @@ public:
             child >> childNext;
                     
             if (!childNext)
-                return true;
-            else
                 return false;
         }
 
