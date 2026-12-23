@@ -623,7 +623,8 @@ var getShortURL =
                 url.search
             );
     }
-    return url;
+    
+    return url.substr(1);
 }
 
 const getTextByURL =
