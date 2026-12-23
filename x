@@ -63,22 +63,22 @@
             </tr>
             <tr>
                 <td>
-                    <a href="#/deaths/data?heroin and male">/deaths/data?heroin and male</a>
+                    <a href="#deaths/data?heroin and male">deaths/data?heroin and male</a>
                 </td>
             </tr>
             <tr>
                 <td>
-                    <a href="#/deaths/data?female and heroin and not hospital">/deaths/data?female and heroin and not hospital</a>
+                    <a href="#deaths/data?female and heroin and not hospital">deaths/data?female and heroin and not hospital</a>
                 </td>
             </tr>
             <tr>
                 <td>
-                    <a href="#/deaths/data?female and (heroin or methadone)">/deaths/data?female and (heroin or methadone)</a>
+                    <a href="#deaths/data?female and (heroin or methadone)">deaths/data?female and (heroin or methadone)</a>
                 </td>
             </tr>
             <tr>
                 <td>
-                    <a href="#/deaths/data?female and heroin and not methadone">/deaths/data?female and heroin and not methadone</a>
+                    <a href="#deaths/data?female and heroin and not methadone">deaths/data?female and heroin and not methadone</a>
                 </td>
             </tr>
             <tr>
@@ -88,27 +88,27 @@
             </tr>
             <tr>
                 <td>
-                    <a href="#/deaths/data?marijuana$">/deaths/data?marijuana$</a>
+                    <a href="#deaths/data?marijuana$">deaths/data?marijuana$</a>
                 </td>
             </tr>
             <tr>
                 <td>
-                    <p>This is your own secrets personal folder.</p>
-                    <p>You can query it too like the samples above.</p>
+                    This is your own secrets personal folder.
+                    You can query it too like the samples above.
                 </td>
             </tr>
             <tr>
                 <td>
-                    <a href="#/my">/my</a>
+                    <a href="#my">my</a>
                 </td>
             </tr>
         </table>
         
-        <h3>
+        <h2>
             <a id="a">
                 bee.fish
             </a>
-        </h3>
+        </h2>
         
         <form id="download">
             <input id="input" value="my"></input>
@@ -371,6 +371,8 @@ async (event) => {
 
 const downloadSearchResults =
 async (response) => {
+
+    table.innerHTML = "";
     
     var urls = await
         response.json();
@@ -624,7 +626,10 @@ var getShortURL =
             );
     }
     
-    return url.substr(1);
+    if (url.startsWith("/"))
+        url = url.substr(1);
+        
+    return url;
 }
 
 const getTextByURL =
