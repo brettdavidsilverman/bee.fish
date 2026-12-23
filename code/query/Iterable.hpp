@@ -91,8 +91,7 @@ public:
                 if (!Iterable::startsWith(
                         parent,
                         child
-                    ) &&
-                    !isHTTP(child)
+                    )
                 )
                 {
                     ++count;
@@ -197,12 +196,12 @@ public:
                 if (!Path(*_database, child)
                     .isParent(parent))
                 {
-                    count++;
+                    ++count;
                 }
             }
             else
             {
-                count++;
+                ++count;
             }
 
 
@@ -250,7 +249,7 @@ public:
         bool next;
         bool childNext;
         parent >> next;
-
+        
         if (!child.contains(next))
             return false;
 
@@ -259,9 +258,11 @@ public:
         Index order;
         Type type;
         
+        Index count = 0;
+        
         while (next)
         {
-            
+            ++count;
             
             parent >> order;
             
@@ -269,7 +270,6 @@ public:
                 return false;
                     
             child >> order;
-
             
             parent >> type;
 
@@ -291,11 +291,15 @@ public:
                 BString value;
 
                 parent >> value;
-
+                
+                if (value == "{http}")
+                    return true;
+                    
                 if (!child.contains(value))
                     return false;
 
                 child >> value;
+                
             }
 
             parent >> next;
@@ -304,6 +308,9 @@ public:
             if (next && !childNext)
                 return false;
         }
+        
+        if (count <= 1)
+            return true;
         
         // Last parent key
         if (childNext)
