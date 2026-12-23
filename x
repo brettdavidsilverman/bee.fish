@@ -480,7 +480,6 @@ async (url, response) => {
             blobUrl,
             false
         );
-        
     }
     
 }

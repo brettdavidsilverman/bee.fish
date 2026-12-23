@@ -1224,23 +1224,35 @@ namespace BeeFishQuery {
         ok = ok && test("id json",
             {
         
-                "https://test/45-Object.json/a/1/1",
-                "https://test/45-Object.json/a/1/2",
-                "https://test/45-Object.json/a/2/1",
-                "https://test/45-Object.json/a/2/2"
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
+                "https://test/45-object.json/a/1/1",
+                "https://test/45-object.json/a/1/2",
+                "https://test/45-object.json/a/2",
+                "https://test/45-object.json/a/2/1",
+                "https://test/45-object.json/a/2/2"
             }
         );
         ok = ok && test("key a", 
             {
-                "https://test/45-Object.json/a/1/1",
-                "https://test/45-Object.json/a/1/2",
-                "https://test/45-Object.json/a/2/1",
-                "https://test/45-Object.json/a/2/2",
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
+                "https://test/45-object.json/a/1/1",
+                "https://test/45-object.json/a/1/2",
+                "https://test/45-object.json/a/2",
+                "https://test/45-object.json/a/2/1",
+                "https://test/45-object.json/a/2/2"
             }
         );
         ok = ok && test("b", 
             {
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
                 "https://test/45-Object.json/a/1/1",
+                "https://test/45-object.json/a/2",
                 "https://test/45-Object.json/a/2/1"
             }
         );
@@ -1266,15 +1278,23 @@ namespace BeeFishQuery {
 
         ok = ok && test("not not b", 
             {
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
                 "https://test/45-Object.json/a/1/1",
+                "https://test/45-object.json/a/2",
                 "https://test/45-Object.json/a/2/1"
             }
         );
         
         ok = ok && test("b or c", 
             {
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
                 "https://test/45-Object.json/a/1/1",
                 "https://test/45-Object.json/a/1/2",
+                "https://test/45-object.json/a/2",
                 "https://test/45-Object.json/a/2/1",
                 "https://test/45-Object.json/a/2/2"
             }
@@ -1287,44 +1307,68 @@ namespace BeeFishQuery {
     
         ok = ok && test("not b or c", 
             {
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
                 "https://test/45-Object.json/a/1/2",
-                "https://test/45-Object.json/a/2/2",
+                "https://test/45-object.json/a/2",
+                "https://test/45-Object.json/a/2/2"
             }
         );
         
         
         ok = ok && test("(not b) or c", 
             {
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
                 "https://test/45-Object.json/a/1/2",
-                "https://test/45-Object.json/a/2/2",
+                "https://test/45-object.json/a/2",
+                "https://test/45-Object.json/a/2/2"
             }
         );
         
         
         ok = ok && test("z and b or c", 
             {
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
                 "https://test/45-Object.json/a/1/2",
+                "https://test/45-object.json/a/2",
                 "https://test/45-Object.json/a/2/2"
             }
         );
         
         ok = ok && test("z and b and h or c", 
             {
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
                 "https://test/45-Object.json/a/1/2",
+                "https://test/45-object.json/a/2",
                 "https://test/45-Object.json/a/2/2"
             }
         );
         
         ok = ok && test("not a or c", 
             {
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
                 "https://test/45-Object.json/a/1/2",
+                "https://test/45-object.json/a/2",
                 "https://test/45-Object.json/a/2/2"
             }
         );
         
         ok = ok && test("key not a or c", 
             {
+                "https://test/45-object.json",
+                "https://test/45-object.json/a",
+                "https://test/45-object.json/a/1",
                 "https://test/45-Object.json/a/1/2",
+                "https://test/45-object.json/a/2",
                 "https://test/45-Object.json/a/2/2"
             }
         );

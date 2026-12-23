@@ -208,19 +208,21 @@ public:
 
 
         bool next;
+        bool childNext;
         parent >> next;
 
         if (!child.contains(next))
             return false;
 
-        child >> next;
-
-
+        child >> childNext;
+        
+        Index order;
+        Type type;
+        
         while (next)
         {
-
             
-            Index order;
+            
             parent >> order;
             
             if (!child.contains(order))
@@ -228,7 +230,7 @@ public:
                     
             child >> order;
 
-            Type type;
+            
             parent >> type;
 
             if (!child.contains(type))
@@ -257,15 +259,38 @@ public:
             }
 
             parent >> next;
-
-            if (!next)
-                break;
-
-            if (!child.contains(next))
+            child >> childNext;
+            
+            if (next && !childNext)
                 return false;
-
-            child >> next;
-
+        }
+        
+        // Last parent key
+        if (childNext)
+        {
+            // Child should be 
+            // only one key down
+                    
+            child >> order;
+            child >> type;
+            
+            if (type == Type::INTEGER)
+            {
+                Index index;
+                child >> index;
+            }
+            else
+            {
+                BString value;
+                child >> value;
+            }
+            
+            child >> childNext;
+                    
+            if (!childNext)
+                return true;
+            else
+                return false;
         }
 
         return true;
@@ -379,30 +404,50 @@ public:
         
         void setValue()
         {
+            
+            if (_iterator->_isEnd)
+            {
+                _value.clear();
+                return;
+            }
+            
             switch (_container->_sort._value)
             {
             case JSONPath::Sort::Id:
             {
-                setValueById(
-                    _container->_auth,
-                    *_container->_database,
-                    _index,
-                    _value, 
-                    *_iterator
+                Path id = 
+                    _container
+                    ->_database
+                    ->ids();
+                    
+                id << **_iterator;
+                id.getData(_index);
+                
+                JSONPath path(
+                    *_container
+                    ->_database,
+                    _index
+                );
+                
+                _value = path.toString(
+                    _container->_auth
                 );
                 
                 break;
             }
             case JSONPath::Sort::Key:
             {
-                setValueByKey(
-                    _container->_auth,
-                    *_container->_database,
-                    _index,
-                    _value, 
-                    *_iterator
-                );
+                Key key = **_iterator;
+                key.reset();
                 
+                _value =
+                    toString(
+                        _container->_auth,
+                        *_container->_database,
+                        key,
+                        _index
+                    );
+                    
                 break;
             }
             };
