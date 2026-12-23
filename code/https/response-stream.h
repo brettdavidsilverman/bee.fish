@@ -289,9 +289,10 @@ public:
             *this << "[" << endl;
             
             Index index = 0;
+            const Index Max = 100;
             
             while (it != matches.end() &&
-                    (count < 10))
+                    (count < Max))
             {
 
                 if (it->contains("{HTTP}"))
@@ -316,7 +317,7 @@ public:
                 
                     
                 if (it != matches.end() &&
-                    count <= 10)
+                    count <= Max)
                 {
                     *this << ",";
                 }
