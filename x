@@ -422,6 +422,9 @@ const addSearchItem =
 const downloadCountResults =
 async (response) => {
     var count = await response.json();
+    
+    table.innerHTML = "";
+    
 
     var row =
         document
