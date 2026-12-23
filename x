@@ -220,13 +220,7 @@ async (event) => {
             new AbortController();
             
         const {signal} = upload.controller;
-/*
-// Remove search from url
-url = new URL(
-    url.origin +
-    url.pathname
-);
-*/
+
         var contentType;
         try {
         
@@ -309,8 +303,8 @@ async (event) => {
             200
         );
 
-        table.innerHTML = "";
         editor.innerHTML = "";
+        table.innerHTML = "Waiting...";
         
         var url = new URL(
             input.value,
@@ -372,11 +366,11 @@ async (event) => {
 const downloadSearchResults =
 async (response) => {
 
-    table.innerHTML = "";
-    
     var urls = await
         response.json();
-
+        
+    table.innerHTML = "";
+    
     if (urls.length == 0) 
     {
         editor.clearTextOnFocus = true;
@@ -477,6 +471,7 @@ async (url, response) => {
         results.style.display = "block";
         const blob = await response.blob();
         const blobUrl = URL.createObjectURL(blob);
+        table.innerHTML = "";
         addSearchItem(
             getShortURL(url),
             blobUrl,
