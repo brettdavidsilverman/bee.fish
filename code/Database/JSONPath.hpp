@@ -931,18 +931,6 @@ public:
         if (string.size() && !trailingSlash)
             string.pop_back();
 
-        const BString http =
-            BString("{HTTP}").encodeURI();
-
-        if (string.contains(http))
-        {
-            string = string.substr(
-                         0,
-                         string.find(http) - 1
-                     );
-        }
-
-
         return string;
     }
     
