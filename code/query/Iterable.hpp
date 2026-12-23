@@ -257,13 +257,11 @@ public:
         
         Index order;
         Type type;
-        
         Index count = 0;
         
         while (next)
         {
             ++count;
-            
             parent >> order;
             
             if (!child.contains(order))
@@ -312,33 +310,35 @@ public:
         if (count <= 1)
             return true;
         
-        // Last parent key
-        if (childNext)
-        {
-            // Child should be 
-            // only one key down
-                    
-            child >> order;
-            child >> type;
-            
-            if (type == Type::INTEGER)
-            {
-                Index index;
-                child >> index;
-            }
-            else
-            {
-                BString value;
-                child >> value;
-            }
-            
-            child >> childNext;
-                    
-            if (!childNext)
-                return false;
-        }
 
-        return true;
+        // Last parent key
+        // Child should be 
+        // only one key down
+                    
+        child >> order;
+        child >> type;
+            
+        if (type == Type::INTEGER)
+        {
+            Index index;
+            child >> index;
+        }
+        else
+        {
+            BString value;
+            child >> value;
+                                
+            if (value == "{http}")
+                return true;
+        }
+            
+        child >> childNext;
+                    
+        if (childNext)
+            return true;
+
+        return false;
+
     }
 
     virtual ~Iterable()
