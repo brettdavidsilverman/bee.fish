@@ -220,13 +220,13 @@ async (event) => {
             new AbortController();
             
         const {signal} = upload.controller;
-        
-        // Remove search from url
-        url = new URL(
-            url.origin +
-            url.pathname
-        );
-        
+/*
+// Remove search from url
+url = new URL(
+    url.origin +
+    url.pathname
+);
+*/
         var contentType;
         try {
         
@@ -248,7 +248,7 @@ async (event) => {
         
         var response = await
             fetch(
-                url,
+                input.value,
                 {
                     mode: "cors",
                     method: "POST",
@@ -609,12 +609,20 @@ var getShortURL =
             .origin)
     {
         url =
-            url.pathname +
-            url.search;
+            decodeURIComponent(
+                url.pathname +
+                url.search
+            );
     }
     else
-        url = url.toString();
-        
+    {
+        url = url.origin +
+            decodeURIComponent
+            (
+                url.pathname +
+                url.search
+            );
+    }
     return url;
 }
 
