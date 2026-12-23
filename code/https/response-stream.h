@@ -289,7 +289,7 @@ public:
             *this << "[" << endl;
             
             Index index = 0;
-            const Index Max = 100;
+            const Index Max = 15;
             
             while (it != matches.end() &&
                     (count < Max))
